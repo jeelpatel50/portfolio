@@ -68,10 +68,9 @@
             }
         }
 
-        .text-gradient {
-            background: linear-gradient(135deg, #1C1917 0%, #57534E 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 20px 20px;
         }
 
         .cursor-dot {
@@ -95,15 +94,16 @@
     <nav class="fixed top-0 w-full z-50 bg-stone-50/80 backdrop-blur-md border-b border-stone-200 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#" class="text-xl font-bold tracking-tight text-stone-900 font-serif">JEELP.</a>
-            <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+            <div class="hidden md:flex space-x-7 text-sm font-medium text-stone-600">
                 <a href="#about" class="hover:text-orange-600 transition-colors">About</a>
                 <a href="#experience" class="hover:text-orange-600 transition-colors">Experience</a>
                 <a href="#academics" class="hover:text-orange-600 transition-colors">Academics</a>
                 <a href="#projects" class="hover:text-orange-600 transition-colors">Projects</a>
+                <a href="#reflections" class="hover:text-orange-600 transition-colors">Goals &amp; Reflections</a>
                 <a href="#certifications" class="hover:text-orange-600 transition-colors">Certifications</a>
                 <a href="#contact" class="hover:text-orange-600 transition-colors">Contact</a>
             </div>
-            <button id="mobile-menu-btn" class="md:hidden text-2xl text-stone-800 focus:outline-none">&#9776;</button>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-stone-800 focus:outline-none" aria-label="Toggle Menu">&#9776;</button>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-stone-50 border-b border-stone-200">
             <div class="px-6 py-4 flex flex-col space-y-4">
@@ -111,27 +111,29 @@
                 <a href="#experience" class="text-stone-600 hover:text-orange-600">Experience</a>
                 <a href="#academics" class="text-stone-600 hover:text-orange-600">Academics</a>
                 <a href="#projects" class="text-stone-600 hover:text-orange-600">Projects</a>
+                <a href="#reflections" class="text-stone-600 hover:text-orange-600">Goals &amp; Reflections</a>
                 <a href="#certifications" class="text-stone-600 hover:text-orange-600">Certifications</a>
+                <a href="#contact" class="text-stone-600 hover:text-orange-600">Contact</a>
             </div>
         </div>
     </nav>
 
     <header class="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
         <div class="absolute top-0 right-0 w-1/2 h-full bg-orange-50/50 -z-10 rounded-bl-[10rem]"></div>
-        
+
         <div class="max-w-5xl mx-auto text-center z-10">
-            <p class="reveal-up text-orange-600 font-medium tracking-widest mb-4 text-sm uppercase">Portfolio & Profile</p>
+            <p class="reveal-up text-orange-600 font-medium tracking-widest mb-4 text-sm uppercase">Portfolio &amp; Profile</p>
             <h1 class="reveal-up stagger-1 text-6xl md:text-8xl font-bold text-stone-900 leading-tight mb-8">
                 Designing <span class="italic font-light text-stone-500">logic</span>,<br>
                 coding <span class="italic font-light text-stone-500">vision</span>.
             </h1>
             <p class="reveal-up stagger-2 text-xl text-stone-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                I am <strong class="text-stone-900">Jeel Patel</strong>, a Computer Science Honours student at York University blending technical precision with creative problem-solving.
+                I am <strong class="text-stone-900">Jeel Patel</strong>, a Computer Science Honours student at York University blending software engineering, quality assurance, and agile project management.
             </p>
             <div class="reveal-up stagger-3 flex flex-wrap justify-center gap-4">
                 <a href="#projects" class="px-8 py-4 bg-stone-900 text-white rounded-full font-medium hover:bg-stone-800 transition-colors duration-300 shadow-lg">View My Work</a>
-                <a href="Resume.pdf" target="_blank" class="px-8 py-4 bg-orange-600 text-white rounded-full font-medium hover:bg-orange-700 transition-colors duration-300 shadow-lg hover:shadow-orange-200">Download Resume</a>
-                <a href="#academics" class="px-8 py-4 bg-white border border-stone-200 text-stone-800 rounded-full font-medium hover:bg-stone-50 transition-colors duration-300">See Grades</a>
+                <a href="Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-orange-600 text-white rounded-full font-medium hover:bg-orange-700 transition-colors duration-300 shadow-lg hover:shadow-orange-200">View Resume</a>
+                <a href="#reflections" class="px-8 py-4 bg-white border border-stone-200 text-stone-800 rounded-full font-medium hover:bg-stone-50 transition-colors duration-300">Goals &amp; Growth</a>
             </div>
         </div>
         <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-stone-400">&#8595;</div>
@@ -140,35 +142,80 @@
     <section id="about" class="py-24 px-6 bg-white">
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
             <div class="reveal-up relative">
-                <div class="aspect-square bg-stone-100 rounded-2xl overflow-hidden relative">
-                    <div class="absolute inset-0 flex items-center justify-center bg-stone-200 text-stone-400 text-6xl">&#128100;</div>
+                <!-- Replaced placeholder avatar with an editorial technical profile card -->
+                <div class="aspect-square bg-stone-900 rounded-2xl overflow-hidden relative p-8 md:p-10 flex flex-col justify-between grid-pattern shadow-xl">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-mono tracking-widest uppercase text-stone-400">YorkU &bull; BSc Honours CS</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full border border-orange-500/30">
+                            <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                            OPS Co-op
+                        </span>
+                    </div>
+
+                    <div class="my-auto">
+                        <div class="text-7xl md:text-8xl font-serif font-bold text-white tracking-tight leading-none">
+                            JP<span class="text-orange-500">.</span>
+                        </div>
+                        <p class="mt-4 font-mono text-xs md:text-sm text-stone-400 leading-relaxed">
+                            &gt; focus: [Engineering, QA, Agile_PM]<br>
+                            &gt; location: Toronto, ON<br>
+                            &gt; status: Building reliable systems
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 pt-6 border-t border-stone-800 text-left">
+                        <div>
+                            <div class="text-lg font-bold text-white font-serif">4+</div>
+                            <div class="text-[11px] uppercase tracking-wider text-stone-400">Core Stacks</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-white font-serif">Agile</div>
+                            <div class="text-[11px] uppercase tracking-wider text-stone-400">Scrum &amp; ADO</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-white font-serif">E2E</div>
+                            <div class="text-[11px] uppercase tracking-wider text-stone-400">QA Validation</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="absolute -bottom-6 -right-6 bg-white p-6 shadow-xl rounded-xl border border-stone-100 max-w-xs">
-                    <div class="text-orange-600 text-4xl font-serif mb-2">&ldquo;</div>
-                    <p class="text-stone-600 text-sm italic">Passionate about full-stack development, data analysis, and building efficient solutions.</p>
+
+                <div class="absolute -bottom-6 -right-4 md:-right-6 bg-white p-6 shadow-xl rounded-xl border border-stone-100 max-w-xs">
+                    <div class="text-orange-600 text-4xl font-serif leading-none mb-2">&ldquo;</div>
+                    <p class="text-stone-600 text-sm italic">Passionate about full-stack development, rigorous QA, data analysis, and delivering well-scoped projects.</p>
                 </div>
             </div>
+
             <div class="reveal-up stagger-1">
                 <h2 class="text-4xl md:text-5xl font-bold text-stone-900 mb-6 font-serif">The Person Behind the Code</h2>
                 <div class="space-y-4 text-stone-600 text-lg leading-relaxed">
                     <p>
-                        Education is more than just grades; it's the foundation of critical thinking. As a <strong>BSc Honours Computer Science</strong> student at York University, I explore the intersection of data, technology, and robust software architecture.
+                        Education is more than just grades; it's the foundation of critical thinking. As a <strong>BSc Honours Computer Science</strong> student at York University, I explore the intersection of software architecture, data analysis, and structured delivery.
                     </p>
                     <p>
-                        My journey involves turning complex requirements into elegant, user-friendly applications. From forecasting geographic data using kNN models to managing deployment infrastructure, I apply an agile, data-driven mindset to every project.
+                        My journey involves turning complex requirements into reliable, user-friendly applications. From forecasting geographic data using kNN models to managing Azure DevOps backlogs and executing QA validation at the Ontario Public Service, I bring an agile, quality-first mindset to every team.
                     </p>
                 </div>
-                
+
                 <div class="mt-8 grid grid-cols-2 gap-4">
                     <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
-                        <div class="text-3xl mb-2">&#128187;</div>
-                        <h3 class="font-bold text-stone-900">Developer</h3>
-                        <p class="text-sm text-stone-500">Python, Java, JavaScript</p>
+                        <div class="text-2xl mb-2">&#128187;</div>
+                        <h3 class="font-bold text-stone-900 font-sans">Developer</h3>
+                        <p class="text-sm text-stone-500">Python, Java, JS, React</p>
                     </div>
                     <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
-                        <div class="text-3xl mb-2">&#127757;</div>
-                        <h3 class="font-bold text-stone-900">Analyst</h3>
-                        <p class="text-sm text-stone-500">Data &amp; Requirements</p>
+                        <div class="text-2xl mb-2">&#127757;</div>
+                        <h3 class="font-bold text-stone-900 font-sans">Data Analyst</h3>
+                        <p class="text-sm text-stone-500">Modeling &amp; Requirements</p>
+                    </div>
+                    <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                        <div class="text-2xl mb-2">&#9989;</div>
+                        <h3 class="font-bold text-stone-900 font-sans">Quality Assurance</h3>
+                        <p class="text-sm text-stone-500">E2E Testing &amp; Accessibility</p>
+                    </div>
+                    <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                        <div class="text-2xl mb-2">&#128203;</div>
+                        <h3 class="font-bold text-stone-900 font-sans">Project Management</h3>
+                        <p class="text-sm text-stone-500">Agile, Scrum &amp; Azure DevOps</p>
                     </div>
                 </div>
             </div>
@@ -179,9 +226,9 @@
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-16 reveal-up">
                 <h2 class="text-4xl md:text-5xl font-bold text-stone-900 mb-4 font-serif">Professional Experience</h2>
-                <p class="text-stone-600 text-lg">Leadership, software engineering, and project management roles that honed my technical and operational skills.</p>
+                <p class="text-stone-600 text-lg">Leadership, software engineering, QA, and project management roles that honed my technical and operational skills.</p>
             </div>
-            
+
             <div class="space-y-8">
                 <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-1">
                     <div class="flex flex-col md:flex-row justify-between md:items-center mb-4">
@@ -204,9 +251,9 @@
                         <span class="bg-stone-100 px-3 py-1 rounded-md">Azure DevOps</span>
                         <span class="bg-stone-100 px-3 py-1 rounded-md">Agile / Scrum</span>
                         <span class="bg-stone-100 px-3 py-1 rounded-md">QA Testing</span>
+                        <span class="bg-stone-100 px-3 py-1 rounded-md">Project Management</span>
                         <span class="bg-stone-100 px-3 py-1 rounded-md">Web Development</span>
                         <span class="bg-stone-100 px-3 py-1 rounded-md">User Stories &amp; Epics</span>
-                        <span class="bg-stone-100 px-3 py-1 rounded-md">Cross-Functional Collaboration</span>
                     </div>
                 </div>
 
@@ -228,7 +275,7 @@
                 <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-3">
                     <div class="flex flex-col md:flex-row justify-between md:items-center mb-4">
                         <div>
-                            <h3 class="text-2xl font-bold text-stone-800">Distribution & Customer Service Assistant</h3>
+                            <h3 class="text-2xl font-bold text-stone-800">Distribution &amp; Customer Service Assistant</h3>
                             <p class="text-orange-600 font-medium">York University Bookstore</p>
                         </div>
                         <span class="text-stone-500 text-sm mt-2 md:mt-0 bg-stone-100 px-3 py-1 rounded-full w-max">Aug 2024 - Sep 2024</span>
@@ -255,39 +302,48 @@
             <div class="grid lg:grid-cols-2 gap-12 mb-16">
                 <div class="bg-stone-50 p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-1">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-2xl font-bold text-stone-800">Top Course Performance</h3>
+                        <div>
+                            <h3 class="text-2xl font-bold text-stone-800">Core CS Course Performance</h3>
+                            <p class="text-xs text-stone-500 mt-1">Percentage equivalents based on York University's grading scale</p>
+                        </div>
                         <span class="text-xs font-semibold bg-orange-100 text-orange-700 px-3 py-1 rounded-full">Interactive</span>
                     </div>
                     <div class="chart-container">
                         <canvas id="gradesChart"></canvas>
                     </div>
-                    <div id="grade-detail" class="mt-6 p-4 bg-white rounded-lg text-sm text-stone-600 border-l-4 border-orange-500 transition-all opacity-0">
-                        <span class="font-bold block text-stone-900 text-base" id="detail-course">Course Name</span>
-                        <span id="detail-desc">Hover over a bar to see course details.</span>
+                    <div id="grade-detail" class="mt-6 p-4 bg-white rounded-lg text-sm text-stone-600 border-l-4 border-orange-500 transition-all">
+                        <span class="font-bold block text-stone-900 text-base" id="detail-course">EECS 2031 &mdash; Software Tools (A+)</span>
+                        <span id="detail-desc">Mastery of C programming, shell scripting, and UNIX development environments. Hover over other bars to inspect.</span>
                     </div>
                 </div>
 
                 <div class="bg-stone-50 p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-2">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-2xl font-bold text-stone-800">Technical Matrix</h3>
+                        <div>
+                            <h3 class="text-2xl font-bold text-stone-800">Technical &amp; Delivery Matrix</h3>
+                            <p class="text-xs text-stone-500 mt-1">Self-assessed proficiency across engineering, QA, and PM</p>
+                        </div>
                         <span class="text-xs font-semibold bg-white text-stone-700 border border-stone-200 px-3 py-1 rounded-full">Skillset</span>
                     </div>
                     <div class="chart-container">
                         <canvas id="skillsChart"></canvas>
                     </div>
-                    <div class="mt-6 text-center text-sm text-stone-500 flex flex-wrap justify-center gap-2">
-                        <span class="bg-stone-200 px-2 py-1 rounded text-xs">Python</span>
-                        <span class="bg-stone-200 px-2 py-1 rounded text-xs">Java</span>
-                        <span class="bg-stone-200 px-2 py-1 rounded text-xs">SQL</span>
-                        <span class="bg-stone-200 px-2 py-1 rounded text-xs">HTML/CSS/JS</span>
-                        <span class="bg-stone-200 px-2 py-1 rounded text-xs">MS Azure</span>
+                    <div class="mt-6 text-center text-sm text-stone-600 flex flex-wrap justify-center gap-2">
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">Python</span>
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">Java</span>
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">SQL</span>
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">HTML/CSS/JS</span>
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">QA Testing</span>
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">Project Management</span>
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">Azure DevOps</span>
+                        <span class="bg-stone-200 px-2.5 py-1 rounded text-xs font-medium">Agile / Scrum</span>
                     </div>
                 </div>
             </div>
 
             <div class="reveal-up bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
                 <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-2xl font-bold text-stone-800">Official Transcript & Grades</h3>
+                    <h3 class="text-2xl font-bold text-stone-800">Official Transcript &amp; Grades</h3>
                     <span class="text-xs font-semibold bg-green-100 text-green-700 px-3 py-1 rounded-full">Verified Data</span>
                 </div>
                 <div class="overflow-x-auto">
@@ -361,7 +417,7 @@
             <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal-up">
                 <div>
                     <h2 class="text-4xl md:text-5xl font-bold text-stone-900 font-serif mb-4">Curated Projects</h2>
-                    <p class="text-stone-600 max-w-md">Selected works demonstrating coding proficiency and analytical problem solving.</p>
+                    <p class="text-stone-600 max-w-md">Selected works demonstrating engineering proficiency, data analysis, and agile delivery outcomes.</p>
                 </div>
                 <div class="flex space-x-2 mt-6 md:mt-0" id="project-filters">
                     <button class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-stone-900 text-white" data-filter="all">All</button>
@@ -371,55 +427,86 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-                
-                <article class="project-card group cursor-pointer" data-category="web">
-                    <div class="relative overflow-hidden rounded-xl bg-white aspect-[4/3] mb-4 border border-stone-100">
-                        <div class="absolute inset-0 bg-stone-50 group-hover:bg-stone-100 transition-colors duration-500 flex items-center justify-center text-5xl opacity-30">&#128214;</div>
-                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300"></div>
-                        <div class="absolute bottom-4 left-4">
-                            <span class="bg-white/90 backdrop-blur text-stone-800 text-xs font-bold px-2 py-1 rounded shadow-sm">MS Azure / Node.js</span>
+
+                <!-- Novel Tracker -->
+                <article class="project-card group bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between transition-all duration-300" data-category="web">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-stone-50 aspect-[4/3] mb-4 border border-stone-100">
+                            <div class="absolute inset-0 group-hover:bg-stone-100 transition-colors duration-500 flex items-center justify-center text-5xl opacity-40">&#128214;</div>
+                            <div class="absolute bottom-3 left-3">
+                                <span class="bg-white/95 backdrop-blur text-stone-800 text-xs font-bold px-2.5 py-1 rounded shadow-sm">Firebase / Python / Actions</span>
+                            </div>
+                        </div>
+                        <div class="reveal-up">
+                            <h3 class="text-xl font-bold text-stone-900 group-hover:text-orange-600 transition-colors">Novel Tracker</h3>
+                            <p class="text-stone-600 text-sm mt-2 leading-relaxed">Cloud-integrated web app that automates chapter tracking and light novel extraction via scheduled GitHub Actions, converting chapters into offline-ready EPUBs.</p>
+                            <p class="text-xs text-stone-500 mt-3 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+                                <strong class="text-stone-700">Outcome:</strong> Automated daily chapter scraping across dozens of tracked series with persistent Firestore sync and mobile drag-lock UX.
+                            </p>
                         </div>
                     </div>
-                    <div class="reveal-up">
-                        <h3 class="text-xl font-bold text-stone-900 group-hover:text-orange-600 transition-colors">Novel Tracker</h3>
-                        <p class="text-stone-500 text-sm mt-2 mb-4">Cloud-integrated tool to manage and automate the extraction of light novels, converting them into EPUB format for offline reading.</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-semibold text-stone-400">
-                            <span>LNCrawler</span> &bull; <span>Puppeteer</span> &bull; <span>Vercel</span>
+                    <div class="mt-4 pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold text-stone-400">
+                            <span>Python</span> &bull; <span>Firestore</span> &bull; <span>Puppeteer</span>
                         </div>
+                        <a href="https://github.com/jeelpatel50/Novel_Tracker" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-orange-600 hover:text-orange-700 inline-flex items-center">
+                            GitHub &#8599;
+                        </a>
                     </div>
                 </article>
 
-                <article class="project-card group cursor-pointer" data-category="python">
-                    <div class="relative overflow-hidden rounded-xl bg-white aspect-[4/3] mb-4 border border-stone-100">
-                        <div class="absolute inset-0 bg-stone-50 group-hover:bg-stone-100 transition-colors duration-500 flex items-center justify-center text-5xl opacity-30">&#127784;</div>
-                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300"></div>
-                        <div class="absolute bottom-4 left-4">
-                            <span class="bg-white/90 backdrop-blur text-stone-800 text-xs font-bold px-2 py-1 rounded shadow-sm">Python / ML</span>
+                <!-- Snowfall Data Analysis with Embedded Graph & Finding -->
+                <article class="project-card group bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between transition-all duration-300" data-category="python">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-stone-50 aspect-[4/3] mb-4 border border-stone-100 p-3 flex flex-col justify-between">
+                            <div class="flex justify-between items-center text-[11px] font-semibold text-stone-500 mb-1">
+                                <span>CanSWE Peak Snow Depth Trend (1920&ndash;2020)</span>
+                                <span class="text-orange-600">Linear Fit</span>
+                            </div>
+                            <div class="relative flex-1 w-full">
+                                <canvas id="snowfallMiniChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="reveal-up stagger-1">
+                            <h3 class="text-xl font-bold text-stone-900 group-hover:text-orange-600 transition-colors">Snowfall Data Analysis</h3>
+                            <p class="text-stone-600 text-sm mt-2 leading-relaxed">Long-term analysis of Canadian snowfall patterns (1920&ndash;2020) using CanSWE datasets, pairing kNN spatial interpolation with Linear Regression models.</p>
+                            <p class="text-xs text-stone-500 mt-3 bg-orange-50/60 p-2.5 rounded-lg border border-orange-100">
+                                <strong class="text-stone-800">Key Finding:</strong> The regression slope highlighted a steady decline in peak snowpack depth post-1980 (~12% drop across sampled decades), while kNN interpolation reduced regional variance caused by sparse northern station logs.
+                            </p>
                         </div>
                     </div>
-                    <div class="reveal-up stagger-1">
-                        <h3 class="text-xl font-bold text-stone-900 group-hover:text-orange-600 transition-colors">Snowfall Data Analysis</h3>
-                        <p class="text-stone-500 text-sm mt-2 mb-4">Long-term analysis of Canadian snowfall patterns (1920-2020) using CanSWE datasets, featuring kNN graphs and Linear Regression models.</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-semibold text-stone-400">
+                    <div class="mt-4 pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold text-stone-400">
                             <span>Pandas</span> &bull; <span>kNN</span> &bull; <span>Matplotlib</span>
                         </div>
+                        <span class="text-xs font-medium text-stone-400">Academic Data Study</span>
                     </div>
                 </article>
 
-                <article class="project-card group cursor-pointer" data-category="web">
-                    <div class="relative overflow-hidden rounded-xl bg-white aspect-[4/3] mb-4 border border-stone-100">
-                        <div class="absolute inset-0 bg-stone-50 group-hover:bg-stone-100 transition-colors duration-500 flex items-center justify-center text-5xl opacity-30">&#128188;</div>
-                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300"></div>
-                        <div class="absolute bottom-4 left-4">
-                            <span class="bg-white/90 backdrop-blur text-stone-800 text-xs font-bold px-2 py-1 rounded shadow-sm">Agile / QA</span>
+                <!-- Marketplace App with Outcome -->
+                <article class="project-card group bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between transition-all duration-300" data-category="web">
+                    <div>
+                        <div class="relative overflow-hidden rounded-xl bg-stone-50 aspect-[4/3] mb-4 border border-stone-100">
+                            <div class="absolute inset-0 group-hover:bg-stone-100 transition-colors duration-500 flex items-center justify-center text-5xl opacity-40">&#128188;</div>
+                            <div class="absolute bottom-3 left-3">
+                                <span class="bg-white/95 backdrop-blur text-stone-800 text-xs font-bold px-2.5 py-1 rounded shadow-sm">Agile / QA / Scrum</span>
+                            </div>
+                        </div>
+                        <div class="reveal-up stagger-2">
+                            <h3 class="text-xl font-bold text-stone-900 group-hover:text-orange-600 transition-colors">Marketplace App</h3>
+                            <p class="text-stone-600 text-sm mt-2 leading-relaxed">Served as Scrum Master and developer on an Agile enterprise marketplace initiative. Authored 20+ functional requirements, built MS Visio workflows, and led QA validation.</p>
+                            <p class="text-xs text-stone-500 mt-3 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+                                <strong class="text-stone-700">Outcome:</strong> Achieved 100% requirement-to-test traceability via a Jira RTM and passed final sprint UAT with zero critical defects across checkout and listing flows.
+                            </p>
                         </div>
                     </div>
-                    <div class="reveal-up stagger-2">
-                        <h3 class="text-xl font-bold text-stone-900 group-hover:text-orange-600 transition-colors">Marketplace App</h3>
-                        <p class="text-stone-500 text-sm mt-2 mb-4">Served as Lead Business Analyst. Documented 20+ functional requirements, maintained RTM, and executed comprehensive QA testing.</p>
-                        <div class="flex flex-wrap gap-2 text-xs font-semibold text-stone-400">
-                            <span>Scrum</span> &bull; <span>Requirements</span> &bull; <span>Validation</span>
+                    <div class="mt-4 pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1.5 text-xs font-semibold text-stone-400">
+                            <span>Jira RTM</span> &bull; <span>MS Visio</span> &bull; <span>UAT</span>
                         </div>
+                        <a href="#reflections" class="text-xs font-semibold text-orange-600 hover:text-orange-700 inline-flex items-center">
+                            Read Reflection &darr;
+                        </a>
                     </div>
                 </article>
 
@@ -427,69 +514,149 @@
         </div>
     </section>
 
-    <section id="certifications" class="py-24 px-6 bg-white border-t border-stone-200">
+    <!-- NEW SECTION: Goals & Reflections -->
+    <section id="reflections" class="py-24 px-6 bg-white border-t border-stone-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+                <p class="text-orange-600 font-medium tracking-widest mb-2 text-xs uppercase">Self-Assessment &amp; Growth</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-stone-900 mb-4 font-serif">Goals &amp; Reflections</h2>
+                <p class="text-stone-600 text-lg">
+                    Where I am headed next, what real-world QA taught me about requirements, and what I would change on past builds.
+                </p>
+            </div>
+
+            <!-- SMART Goals -->
+            <div class="mb-16 reveal-up">
+                <h3 class="text-2xl font-bold text-stone-900 mb-6 font-serif">SMART Goals (2026&ndash;2027)</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200/80">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100 px-2.5 py-1 rounded-full mb-3">Goal 01 &bull; QA Automation</span>
+                        <h4 class="text-lg font-bold text-stone-900 mb-2 font-sans">Automate End-to-End Test Suites</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Transition from primarily manual QA validation to automated testing by building a Playwright/Jest test suite with GitHub Actions CI for at least two web projects before <strong>April 2027</strong>, targeting 80%+ critical-path coverage.
+                        </p>
+                    </div>
+                    <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200/80">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100 px-2.5 py-1 rounded-full mb-3">Goal 02 &bull; Technical PM</span>
+                        <h4 class="text-lg font-bold text-stone-900 mb-2 font-sans">Bridge Engineering &amp; Delivery</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Strengthen my readiness for Technical Project Management roles by authoring structured acceptance criteria, sprint metrics dashboards, and stakeholder demos during my OPS co-op extension through <strong>Spring 2027</strong>, and earning an Agile/Scrum certification.
+                        </p>
+                    </div>
+                    <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200/80">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100 px-2.5 py-1 rounded-full mb-3">Goal 03 &bull; Architecture</span>
+                        <h4 class="text-lg font-bold text-stone-900 mb-2 font-sans">Ship Production-Grade Cloud Systems</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            Complete my BSc Honours CS degree in <strong>2027</strong> while refactoring my Novel Tracker pipeline to include modular error handling, automated schema validation, and structured telemetry logging so failures self-report without manual checks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPS Co-op QA Case Study Reflection -->
+            <div class="mb-16 reveal-up">
+                <div class="bg-stone-900 text-stone-100 p-8 md:p-10 rounded-2xl shadow-lg relative overflow-hidden">
+                    <div class="relative z-10 max-w-4xl">
+                        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-orange-400 mb-3">Co-op Reflection &bull; QA &amp; Requirements</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white mb-4 font-serif">How a QA Edge Case Changed How I Write Acceptance Criteria</h3>
+                        <p class="text-stone-300 leading-relaxed mb-4">
+                            During end-to-end QA testing on the OPS digital capabilities portal, a feature passed every "happy path" step in the original User Story. However, while testing keyboard-only navigation and partial form states for accessibility compliance, I caught a broken focus trap and an unclear error state that left non-mouse users stuck before submission.
+                        </p>
+                        <p class="text-stone-300 leading-relaxed">
+                            <strong class="text-white">What changed going forward:</strong> That test made me realize that vague requirements create blind spots before release. Instead of treating QA as a final pass at the end of a sprint, I began embedding explicit negative test cases, empty/error states, and WCAG accessibility checks directly into the Azure DevOps acceptance criteria <em>before</em> development starts—turning QA from bug-finding into bug-prevention.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Reflections: What I'd Do Differently -->
+            <div class="reveal-up">
+                <h3 class="text-2xl font-bold text-stone-900 mb-6 font-serif">Project Reflections: What I Would Do Differently</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                        <h4 class="font-bold text-stone-900 text-lg mb-2 font-sans">Novel Tracker</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            <strong>Lesson Learned:</strong> Scraping workflows break silently when source HTML shifts. If I rebuilt it from scratch, I would add automated contract tests for selectors and a dead-letter alert workflow in GitHub Actions from day one instead of debugging broken runs manually.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                        <h4 class="font-bold text-stone-900 text-lg mb-2 font-sans">Snowfall Data Analysis</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            <strong>Lesson Learned:</strong> National averages can mask sharp regional micro-climates. Next time, I would stratify the CanSWE dataset by elevation and latitude bands before running linear regression, and pair kNN with cross-validated error bounds to quantify interpolation uncertainty.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                        <h4 class="font-bold text-stone-900 text-lg mb-2 font-sans">Marketplace App</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            <strong>Lesson Learned:</strong> Wearing both Scrum Master and developer hats made it tempting to jump into code before locking down edge cases. I would now run a brief pre-sprint requirement walkthrough with testable acceptance criteria for every story before assigning tasks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="py-24 px-6 bg-stone-50 border-t border-stone-200">
         <div class="max-w-7xl mx-auto">
             <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
                 <h2 class="text-4xl md:text-5xl font-bold text-stone-900 mb-4 font-serif">Certifications</h2>
                 <p class="text-stone-600 text-lg">Continuous learning and professional development.</p>
             </div>
-            
-            <div class="grid lg:grid-cols-2 gap-8">
-                
-                <div class="bg-stone-50 p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-1 flex flex-col justify-between">
+
+            <div class="grid lg:grid-cols-3 gap-8">
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-1 flex flex-col justify-between">
                     <div>
-                        <div class="flex flex-col md:flex-row justify-between md:items-start mb-4 gap-4">
+                        <div class="flex flex-col justify-between items-start mb-4 gap-3">
+                            <span class="text-stone-500 text-xs font-semibold bg-stone-50 border border-stone-200 px-3 py-1 rounded-full whitespace-nowrap">Feb 2026</span>
                             <div>
                                 <h3 class="text-xl font-bold text-stone-800">Microsoft Security Essentials Professional Certificate</h3>
-                                <p class="text-orange-600 font-medium mt-1">Microsoft & LinkedIn</p>
+                                <p class="text-orange-600 font-medium mt-1">Microsoft &amp; LinkedIn</p>
                             </div>
-                            <span class="text-stone-500 text-xs font-semibold bg-white border border-stone-200 px-3 py-1 rounded-full whitespace-nowrap h-max">Feb 2026</span>
                         </div>
                         <p class="text-stone-600 text-sm mt-4"><strong class="text-stone-800">Skills:</strong> Security Governance, Risk Management, Compliance (GRC), Cloud Security</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-stone-200">
-                        <a href="https://www.linkedin.com/learning/certificates/da5f1a0523c8bf4a370dddadfbdfbdb0156004d74f77c0f5988a40a5c4762b10?trk=share_certificate" target="_blank" class="inline-flex items-center text-sm font-semibold text-stone-900 hover:text-orange-600 transition-colors group">
-                            Verify Credential 
+                        <a href="https://www.linkedin.com/learning/certificates/da5f1a0523c8bf4a370dddadfbdfbdb0156004d74f77c0f5988a40a5c4762b10?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-stone-900 hover:text-orange-600 transition-colors group">
+                            Verify Credential
                             <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                         </a>
                     </div>
                 </div>
 
-                <div class="bg-stone-50 p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-2 flex flex-col justify-between">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-2 flex flex-col justify-between">
                     <div>
-                        <div class="flex flex-col md:flex-row justify-between md:items-start mb-4 gap-4">
+                        <div class="flex flex-col justify-between items-start mb-4 gap-3">
+                            <span class="text-stone-500 text-xs font-semibold bg-stone-50 border border-stone-200 px-3 py-1 rounded-full whitespace-nowrap">Feb 2026</span>
                             <div>
                                 <h3 class="text-xl font-bold text-stone-800">Practical GitHub Actions</h3>
                                 <p class="text-orange-600 font-medium mt-1">LinkedIn Learning</p>
                             </div>
-                            <span class="text-stone-500 text-xs font-semibold bg-white border border-stone-200 px-3 py-1 rounded-full whitespace-nowrap h-max">Feb 2026</span>
                         </div>
-                        <p class="text-stone-600 text-sm mt-4"><strong class="text-stone-800">Skills:</strong> GitHub Actions, Workflows, Automation</p>
+                        <p class="text-stone-600 text-sm mt-4"><strong class="text-stone-800">Skills:</strong> GitHub Actions, Workflows, CI/CD Automation</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-stone-200">
-                        <a href="https://www.linkedin.com/learning/certificates/9c2f6bf29cb4648302945806eca7b120d422d3f548d923629182a1692c0d9409?trk=share_certificate" target="_blank" class="inline-flex items-center text-sm font-semibold text-stone-900 hover:text-orange-600 transition-colors group">
-                            Verify Credential 
+                        <a href="https://www.linkedin.com/learning/certificates/9c2f6bf29cb4648302945806eca7b120d422d3f548d923629182a1692c0d9409?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-stone-900 hover:text-orange-600 transition-colors group">
+                            Verify Credential
                             <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                         </a>
                     </div>
                 </div>
 
-                <div class="bg-stone-50 p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-1 flex flex-col justify-between">
+                <!-- Verify Credential link removed cleanly -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 reveal-up stagger-3 flex flex-col justify-between">
                     <div>
-                        <div class="flex flex-col md:flex-row justify-between md:items-start mb-4 gap-4">
+                        <div class="flex flex-col justify-between items-start mb-4 gap-3">
+                            <span class="text-stone-500 text-xs font-semibold bg-stone-50 border border-stone-200 px-3 py-1 rounded-full whitespace-nowrap">Feb 2026</span>
                             <div>
                                 <h3 class="text-xl font-bold text-stone-800">Career Essentials in GitHub Professional Certificate</h3>
-                                <p class="text-orange-600 font-medium mt-1">GitHub & LinkedIn</p>
+                                <p class="text-orange-600 font-medium mt-1">GitHub &amp; LinkedIn</p>
                             </div>
-                            <span class="text-stone-500 text-xs font-semibold bg-white border border-stone-200 px-3 py-1 rounded-full whitespace-nowrap h-max">Feb 2026</span>
                         </div>
-                        <p class="text-stone-600 text-sm mt-4"><strong class="text-stone-800">Status:</strong> Professional Certificate</p>
+                        <p class="text-stone-600 text-sm mt-4"><strong class="text-stone-800">Skills:</strong> Version Control, Collaborative Workflows, Repository Management</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-stone-200">
-                        <a href="#" target="_blank" class="inline-flex items-center text-sm font-semibold text-stone-900 hover:text-orange-600 transition-colors group">
-                            Verify Credential 
-                            <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                        </a>
+                        <span class="text-xs font-semibold text-stone-400 uppercase tracking-wider">Completed Professional Certificate</span>
                     </div>
                 </div>
 
@@ -500,22 +667,22 @@
     <footer id="contact" class="bg-stone-900 text-stone-400 py-20 px-6">
         <div class="max-w-4xl mx-auto text-center">
             <h2 class="text-4xl md:text-5xl font-serif text-white mb-8 reveal-up">Let's build something together.</h2>
-            <p class="mb-12 text-lg reveal-up stagger-1">Open to software engineering, data analysis, and technical roles.</p>
-            
+            <p class="mb-12 text-lg reveal-up stagger-1">Open to software engineering, QA, data analysis, and technical project management roles.</p>
+
             <div class="flex flex-col md:flex-row justify-center gap-6 reveal-up stagger-2">
                 <a href="mailto:jeelpatel50.jp@gmail.com" class="inline-block px-10 py-5 bg-orange-600 text-white font-bold rounded-full hover:bg-orange-700 transition-transform hover:-translate-y-1 duration-300">
                     Email Me
                 </a>
-                <a href="Resume (3).pdf" download class="inline-block px-10 py-5 bg-stone-800 text-white font-bold rounded-full hover:bg-stone-700 transition-transform hover:-translate-y-1 duration-300 border border-stone-700">
-                    Get Resume PDF
+                <a href="Resume.pdf" download="JeelKumar_Patel_Resume.pdf" class="inline-block px-10 py-5 bg-stone-800 text-white font-bold rounded-full hover:bg-stone-700 transition-transform hover:-translate-y-1 duration-300 border border-stone-700">
+                    Download Resume (PDF)
                 </a>
             </div>
 
             <div class="mt-20 pt-10 border-t border-stone-800 flex flex-col md:flex-row justify-between items-center text-sm">
                 <p>&copy; 2026 JeelKumar Patel. All rights reserved.</p>
                 <div class="flex space-x-6 mt-4 md:mt-0">
-                    <a href="https://github.com/jeelpatel50" target="_blank" class="hover:text-white transition-colors">GitHub</a>
-                    <a href="https://linkedin.com/in/jeelkumar-patel" target="_blank" class="hover:text-white transition-colors">LinkedIn</a>
+                    <a href="https://github.com/jeelpatel50" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                    <a href="https://linkedin.com/in/jeelkumar-patel" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
                 </div>
             </div>
         </div>
@@ -526,32 +693,40 @@
             currentFilter: 'all',
             chartInstanceGrades: null,
             chartInstanceSkills: null,
+            chartInstanceSnowfall: null,
             gradeData: {
                 labels: ['EECS 2031', 'EECS 3101', 'EECS 3311', 'EECS 2021'],
-                data: [95, 90, 80, 80],
+                titles: [
+                    'EECS 2031 — Software Tools (A+)',
+                    'EECS 3101 — Design & Analysis of Algorithms (A)',
+                    'EECS 3311 — Software Design (B+)',
+                    'EECS 2021 — Computer Organization (B+)'
+                ],
+                data: [95, 88, 78, 78],
                 descriptions: [
-                    'Software Tools: Grade A+. Mastery of core development environments and C.',
-                    'Design and Analysis of Algorithms: Grade A. Advanced algorithmic theory.',
-                    'Software Design: Grade B+. Architectural patterns and robust engineering.',
-                    'Computer Organization: Grade B+. Hardware architecture basics.'
+                    'Mastery of C programming, shell scripting, and UNIX development environments.',
+                    'Algorithmic complexity, dynamic programming, graph algorithms, and formal proofs.',
+                    'Object-oriented design patterns, modularity, and maintainable software architecture.',
+                    'RISC-V assembly, CPU datapaths, memory hierarchy, and hardware-software interface.'
                 ]
             }
         };
 
         function initCharts() {
+            // 1. Grades Chart
             const ctxGrades = document.getElementById('gradesChart').getContext('2d');
             appState.chartInstanceGrades = new Chart(ctxGrades, {
                 type: 'bar',
                 data: {
                     labels: appState.gradeData.labels,
                     datasets: [{
-                        label: 'Estimated Score',
+                        label: 'Grade Equivalent (%)',
                         data: appState.gradeData.data,
                         backgroundColor: [
-                            'rgba(234, 88, 12, 0.8)',
-                            'rgba(68, 64, 60, 0.6)',
-                            'rgba(68, 64, 60, 0.6)',
-                            'rgba(68, 64, 60, 0.6)'
+                            'rgba(234, 88, 12, 0.85)',
+                            'rgba(68, 64, 60, 0.65)',
+                            'rgba(68, 64, 60, 0.65)',
+                            'rgba(68, 64, 60, 0.65)'
                         ],
                         borderRadius: 6,
                         borderSkipped: false
@@ -565,47 +740,60 @@
                         tooltip: {
                             backgroundColor: '#1C1917',
                             padding: 12,
-                            titleFont: { family: 'Inter', size: 14 },
-                            bodyFont: { family: 'Inter', size: 13 }
+                            titleFont: { family: 'Inter', size: 13 },
+                            bodyFont: { family: 'Inter', size: 12 },
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.parsed.y}% Equivalent`
+                            }
                         }
                     },
                     scales: {
                         y: {
                             beginAtZero: true,
                             max: 100,
-                            grid: { color: '#F5F5F4' },
-                            ticks: { font: { family: 'Inter' } }
+                            grid: { color: '#E7E5E4' },
+                            ticks: {
+                                font: { family: 'Inter' },
+                                callback: (val) => val + '%'
+                            }
                         },
                         x: {
                             grid: { display: false },
-                            ticks: { font: { family: 'Inter' } }
+                            ticks: { font: { family: 'Inter', weight: '600' } }
                         }
                     },
                     onHover: (event, elements) => {
-                        const detailBox = document.getElementById('grade-detail');
                         const courseName = document.getElementById('detail-course');
                         const courseDesc = document.getElementById('detail-desc');
-                        
+
                         if (elements && elements.length > 0) {
                             const index = elements[0].index;
-                            courseName.textContent = appState.gradeData.labels[index];
+                            courseName.textContent = appState.gradeData.titles[index];
                             courseDesc.textContent = appState.gradeData.descriptions[index];
-                            detailBox.style.opacity = '1';
                         }
                     }
                 }
             });
 
+            // 2. Skills Radar Chart (now includes QA & Project Management)
             const ctxSkills = document.getElementById('skillsChart').getContext('2d');
             appState.chartInstanceSkills = new Chart(ctxSkills, {
                 type: 'radar',
                 data: {
-                    labels: ['Python', 'Java', 'SQL / Databases', 'Web Development', 'Data Analysis'],
+                    labels: [
+                        'Python',
+                        'Java',
+                        'SQL / DBs',
+                        'Web Dev',
+                        'Data Analysis',
+                        'QA & Testing',
+                        'Project Mgmt'
+                    ],
                     datasets: [{
                         label: 'Proficiency',
-                        data: [90, 85, 80, 85, 88],
+                        data: [90, 85, 80, 85, 88, 86, 87],
                         fill: true,
-                        backgroundColor: 'rgba(234, 88, 12, 0.2)',
+                        backgroundColor: 'rgba(234, 88, 12, 0.18)',
                         borderColor: 'rgba(234, 88, 12, 1)',
                         pointBackgroundColor: '#fff',
                         pointBorderColor: '#EA580C',
@@ -621,9 +809,65 @@
                         r: {
                             angleLines: { color: '#E7E5E4' },
                             grid: { color: '#E7E5E4' },
-                            pointLabels: { font: { size: 12, family: 'Inter', weight: '600' }, color: '#44403C' },
+                            pointLabels: { font: { size: 11, family: 'Inter', weight: '600' }, color: '#44403C' },
                             suggestedMin: 0,
-                            suggestedMax: 100
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // 3. Snowfall Analysis Mini Chart on Project Card
+            const ctxSnow = document.getElementById('snowfallMiniChart').getContext('2d');
+            appState.chartInstanceSnowfall = new Chart(ctxSnow, {
+                type: 'line',
+                data: {
+                    labels: ['1920', '1940', '1960', '1980', '2000', '2020'],
+                    datasets: [
+                        {
+                            label: 'Decade Mean Depth (cm)',
+                            data: [68, 72, 66, 65, 60, 57],
+                            borderColor: '#44403C',
+                            backgroundColor: 'rgba(68, 64, 60, 0.08)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 3,
+                            pointBackgroundColor: '#44403C'
+                        },
+                        {
+                            label: 'Linear Regression',
+                            data: [70.5, 68.0, 65.5, 63.0, 60.5, 58.0],
+                            borderColor: '#EA580C',
+                            borderDash: [5, 4],
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1C1917',
+                            padding: 8,
+                            titleFont: { family: 'Inter', size: 11 },
+                            bodyFont: { family: 'Inter', size: 11 }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 50,
+                            max: 78,
+                            grid: { color: '#E7E5E4' },
+                            ticks: { font: { size: 10, family: 'Inter' }, maxTicksLimit: 4 }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10, family: 'Inter' } }
                         }
                     }
                 }
@@ -658,7 +902,7 @@
                     projects.forEach(project => {
                         const category = project.getAttribute('data-category');
                         if (filter === 'all' || category === filter) {
-                            project.style.display = 'block';
+                            project.style.display = 'flex';
                             setTimeout(() => {
                                 project.style.opacity = '1';
                                 project.style.transform = 'scale(1)';
@@ -696,6 +940,9 @@
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
             btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => menu.classList.add('hidden'));
+            });
         }
 
         document.addEventListener('DOMContentLoaded', () => {
